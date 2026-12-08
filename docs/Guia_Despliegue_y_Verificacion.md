@@ -19,7 +19,8 @@ ip -br addr show ens33 ens37 && ip rule show && ip route show table 100
 ```text
 ## Configuración de Firewall Perimetral y Honeypot (FortiGate)
 
-Este script contiene la configuración CLI del firewall **FortiGate** desplegado en VMware para segmentar la red y exponer de forma controlada un honeypot SSH (**Cowrie**) en una zona desmilitarizada (DMZ).
+Este script contiene la configuración CLI del firewall **FortiGate**
+ desplegado en VMware para segmentar la red y exponer de forma controlada un honeypot SSH (**Cowrie**) en una zona desmilitarizada (DMZ).
 
 ### ¿Qué hace esta configuración?
 * **Segmentación de Interfaces:** Configura tres zonas de red aisladas: `port1` (WAN por DHCP), `port2` (LAN interna en `10.0.10.0/24`) y `port3` (DMZ en `172.16.10.0/24`).

@@ -8,6 +8,12 @@ Equipo:   Azure Force (Jonathan Rodriguez, Joncole Leon, Carlos Bernal)
 ## Paso 1: Red y PBR en UBU-SOC
 
 ```bash
+### Configuración de Red y Enrutamiento Basado en Políticas (PBR) en Ubuntu
+
+Este bloque configura las interfaces de red del servidor Ubuntu (**LAN** en `10.0.10.10/24` y **DMZ** en `172.16.10.20/24`) mediante Netplan y aplica **Policy-Based Routing (PBR)** para evitar el enrutamiento asimétrico, asegurando que el tráfico que entra por la DMZ responda siempre a través de la puerta de enlace del FortiGate (`172.16.10.1`).
+
+* **`cp` y `netplan apply`:** Copia la configuración de red al sistema, restringe los permisos (`600`) por seguridad y activa las interfaces.
+* **`ip -br addr` / `ip rule` / `ip route`:** Comprueba que `ens33` y `ens37` estén activas (`UP`) y que la tabla de rutas `100` enrute correctamente el tráfico de retorno de la DMZ.
 # 1. VMware: ens33 LAN (10.0.10.10/24) y ens37 DMZ (172.16.10.20/24)
 sudo cp 01-dmz-segmentacion/ubuntu-pbr/netplan/*.yaml /etc/netplan/
 sudo chmod 600 /etc/netplan/*.yaml && sudo netplan apply

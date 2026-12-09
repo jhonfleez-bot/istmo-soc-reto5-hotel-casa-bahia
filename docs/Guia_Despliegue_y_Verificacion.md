@@ -153,6 +153,18 @@ NET START WazuhSvc
 ## Paso 7: Auditoría y Comprobación en Vivo
 
 ```bash
+### Verificación Integral del Entorno, Alertas SIEM y Bloqueo Activo
+
+Este bloque de comandos permite auditar de extremo a extremo el funcionamiento del laboratorio SOC, confirmando el estado de los servicios,
+ la generación de alertas en Wazuh y la respuesta automática de bloqueo en el firewall perimetral:
+
+* **`bash ~/istmo-soc-reto5-hotel-casa-bahia/scripts/verificar-estado.sh`**: Ejecuta el script automatizado de diagnóstico para comprobar que todos los contenedores,
+ interfaces y servicios de la infraestructura estén operativos.
+* **`sudo docker exec single-node-wazuh.manager-1 tail -n 20 /var/ossec/logs/alerts/alerts.json`**:
+Consulta las últimas 20 alertas registradas en tiempo real por Wazuh SIEM para verificar la correcta correlación de los eventos capturados en el honeypot.
+* **`diagnose user banned-ip list` (CLI FortiGate-VM)**: Muestra en la consola del firewall las direcciones IP de atacantes bloqueadas dinámicamente en cuarentena tras ejecutarse la respuesta automática (SOAR / Active Response).
+
+
 bash ~/istmo-soc-reto5-hotel-casa-bahia/scripts/verificar-estado.sh
 sudo docker exec single-node-wazuh.manager-1 tail -n 20 /var/ossec/logs/alerts/alerts.json
 # En CLI de FortiGate-VM: diagnose user banned-ip list

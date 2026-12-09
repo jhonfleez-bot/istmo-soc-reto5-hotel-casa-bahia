@@ -1,6 +1,6 @@
 # Documentación Técnica y Entregables — Reto 5 (Hotel Casa Bahía)
 
-- [`Documentacion_Tecnica_Final.md`](Documentacion_Tecnica_Final.md) — Memoria técnica completa de despliegue, configuración, pruebas e incidentes.
+- [`Documentacion_Tecnica_Final.md`](Documentacion_Tecnica_Final.md) — Memoria técnica completa de despliegue, configuración, pruebas e incidentes..
 - [`indice-de-figuras.md`](indice-de-figuras.md) — Índice maestro de las 130 evidencias capturadas.
 - [`entregables-reto5/`](entregables-reto5/) — Documentación GRC, CTI, Respuesta a Incidentes y Forense del **Reto 5 ("Anzuelo en el hotel")**:
   - [`01-Ficha-Reto5-RACI.md`](entregables-reto5/01-Ficha-Reto5-RACI.md)

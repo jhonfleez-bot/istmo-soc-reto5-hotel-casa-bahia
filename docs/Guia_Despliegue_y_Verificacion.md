@@ -169,3 +169,13 @@ bash ~/istmo-soc-reto5-hotel-casa-bahia/scripts/verificar-estado.sh
 sudo docker exec single-node-wazuh.manager-1 tail -n 20 /var/ossec/logs/alerts/alerts.json
 # En CLI de FortiGate-VM: diagnose user banned-ip list
 ```
+
+## Notas de verificación para la guía
+
+La [revisión de componentes](Operacion_y_Validacion_SOC.md#verificación-de-componentes) incluye consultas de solo lectura para verificar la publicación, el retorno por DMZ y los montajes.
+
+- En Ubuntu, usar `ip -br addr show` para listar ambas interfaces o consultar cada interfaz de forma individual.
+- Confirmar la variante de Compose instalada. La bitácora registra un entorno en el que se usó `docker-compose`.
+- La memoria registra compilación de la CDB al reiniciar el manager en Wazuh 4.8.0, tras hallar que `wazuh-makelists` faltaba. Consultar los diagnósticos del manager para verificar la carga.
+- En la comprobación HTTP local de Shuffle, el argumento de URL debe ser una URL literal. La notación de enlace Markdown del paso 5 no es sintaxis de shell.
+- Los pasos que copian configuraciones o reinician servicios se planifican con acceso a consola y un respaldo de la configuración activa. Los bloques históricos incluyen explicación en prosa. Ejecutar únicamente las líneas de comandos aplicables.

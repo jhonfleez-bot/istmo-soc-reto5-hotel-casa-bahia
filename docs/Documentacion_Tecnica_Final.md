@@ -1131,3 +1131,7 @@ La topología de red se estructuró sobre VMware Workstation Pro, empleando un f
 ![Figura 130](../docs/evidencias-linea-base/figura-130-prueba-de-transito-desde-ubu-soc-ping.png)
 
 *Figura 130. Prueba de tránsito desde UBU-SOC: ping a 8.8.8.8 con 0% de pérdida (150.182 / 244.939 / 341.248 ms).*
+
+## Anexo B. Lectura cruzada de configuraciones y evidencias
+
+La [guía complementaria de operación y validación](Operacion_y_Validacion_SOC.md) vincula esta memoria con las configuraciones versionadas, el índice de figuras y los entregables. Su [tabla de diferencias entre fuentes](Operacion_y_Validacion_SOC.md#incidencias-y-diferencias-entre-fuentes) registra puntos que requieren confirmación en el entorno activo, entre ellos el filtro de la regla `87105`, la atribución de la cuarentena y la disponibilidad de comandos según versión.

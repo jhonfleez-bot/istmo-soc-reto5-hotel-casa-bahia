@@ -28,6 +28,7 @@ ip -br addr show ens33 ens37 && ip rule show && ip route show table 100
 ## Paso 2: Configuración Perimetral en FortiGate-VM (CLI)
 
 ```text
+
 ## Configuración de Firewall Perimetral y Honeypot (FortiGate)
 
 Este script contiene la configuración CLI del firewall **FortiGate**

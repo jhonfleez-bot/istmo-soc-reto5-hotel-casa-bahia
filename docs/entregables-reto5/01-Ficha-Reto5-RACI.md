@@ -18,11 +18,15 @@ El Hotel Casa Bahía depende de su plataforma digital de reservas y servicios en
 ## 4. Objetivos del Reto 5
 - **Objetivo general:** Implementar un esquema de engaño y automatización defensiva con Cowrie, CTI y respuestas automatizadas en Wazuh, para detectar y contener ataques de forma temprana.
 - **Objetivos específicos:**
-  1. Desplegar Cowrie en Docker dentro de la zona desmilitarizada (`172.16.10.20:2222`) y publicarlo hacia la WAN mediante objeto VIP DNAT en FortiGate-VM (`port1` -> `port3`), sin exponer el servicio SSH administrativo real.
-  2. Enviar los registros estructurados (`cowrie.json`) a Wazuh Manager y crear reglas locales de correlación (`100101` a `100104`) para intentos de autenticación, inicio de sesión exitoso, ejecución de comandos y descarga de artefactos.
-  3. Enriquecer los indicadores comprometidos mediante Inteligencia de Amenazas (lista local CDB `ioc-atacantes` e integración nativa con la API de VirusTotal).
-  4. Automatizar la contención y notificación mediante orquestación SOAR en Shuffle (`Wazuh-shuffle-soar`), bloqueo perimetral vía API REST en FortiGate-VM (`fortigate-ban.py`) y alertas por correo electrónico.
-  5. Elaborar un perfil táctico del atacante con credenciales probadas, comandos ejecutados, muestras capturadas y mapeo MITRE ATT&CK.
+1.Desplegar Cowrie en Docker y publicarlo hacia la WAN con la VIP del FortiGate (puerto 22
+externo hacia 2222 interno), sin exponer el SSH real.
+2. Enviar los logs JSON de Cowrie a Wazuh y crear reglas para inicio de sesión, comandos y
+descargas.
+3. Enriquecer indicadores con CTI (VirusTotal, AbuseIPDB, AlienVault OTX) o con una lista local de
+IOC.
+4. Automatizar: respuesta activa que bloquea la IP en UBU-SOC y WIN-SRV22, y notificación por
+webhook (Telegram o Discord, correo).
+5. Elaborar un perfil del atacante: credenciales probadas, comandos, archivos y técnicas ATT&CK
 
 ## 5. Alcance Cumplido (Mínimo y Excelencia)
 | Nivel | Requisito del Reto 5 | Implementación verificada |

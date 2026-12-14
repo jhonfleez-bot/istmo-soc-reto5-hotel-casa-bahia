@@ -18,7 +18,7 @@ El Hotel Casa Bahía depende de su plataforma digital de reservas y servicios en
 ## 4. Objetivos del Reto 5
 - **Objetivo general:** Implementar un esquema de engaño y automatización defensiva con Cowrie, CTI y respuestas automatizadas en Wazuh, para detectar y contener ataques de forma temprana.
 - **Objetivos específicos:**
-1.Desplegar Cowrie en Docker y publicarlo hacia la WAN con la VIP del FortiGate (puerto 22
+1. Desplegar Cowrie en Docker y publicarlo hacia la WAN con la VIP del FortiGate (puerto 22
 externo hacia 2222 interno), sin exponer el SSH real.
 2. Enviar los logs JSON de Cowrie a Wazuh y crear reglas para inicio de sesión, comandos y
 descargas.
